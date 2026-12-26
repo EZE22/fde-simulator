@@ -12,3 +12,4 @@ lessons/
 # Python files that uv and Python rebuild on each computer.
 .venv/
 __pycache__/
+.coverage
