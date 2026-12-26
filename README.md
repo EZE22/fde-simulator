@@ -4,7 +4,7 @@ A practice tool for people learning to be Forward Deployed Engineers (FDEs). Stu
 
 ## Status
 
-In development. Release 1 covers requirements discovery, and nothing is ready to run yet.
+In development. The back end has a health check, and the practice meeting isn't built yet.
 
 ## How release 1 works
 
@@ -27,7 +27,35 @@ All customers and data are fictional.
 
 ## Setup, run, and test
 
-These steps will be added as each part is built.
+You need [uv](https://docs.astral.sh/uv/getting-started/installation/), which also installs Python for you.
+
+1. In the project folder, copy the example settings:
+
+   ```powershell
+   Copy-Item .env.example .env
+   ```
+
+2. Go to the back end and install its packages:
+
+   ```powershell
+   cd backend
+   uv sync
+   ```
+
+3. Start the app, then open http://127.0.0.1:8000/health:
+
+   ```powershell
+   uv run --env-file ../.env uvicorn app.main:app --reload
+   ```
+
+4. Run the checks:
+
+   ```powershell
+   uv run ruff check .
+   uv run ruff format --check .
+   uv run mypy .
+   uv run pytest
+   ```
 
 ## Project documents
 

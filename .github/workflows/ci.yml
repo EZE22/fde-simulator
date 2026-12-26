@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      # Pinned to exact commits, because a version tag can be moved to new code.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          python-version: "3.13"
+      - name: Install packages
+        run: uv sync --locked
+      - name: Check style
+        run: uv run ruff check .
+      - name: Check format
+        run: uv run ruff format --check .
+      - name: Check types
+        run: uv run mypy .
+      - name: Run tests
+        run: uv run pytest
+      - name: Check packages for known security issues
+        run: uv run pip-audit
+        
