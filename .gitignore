@@ -8,3 +8,7 @@ private_scenario.md
 
 # Personal study notes, not part of the product.
 lessons/
+
+# Python files that uv and Python rebuild on each computer.
+.venv/
+__pycache__/
