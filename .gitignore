@@ -1,0 +1,10 @@
+# Dana's hidden facts. Students could read them in a public repo.
+private_scenario.md
+
+# Real secrets. Only the example file, which has no real values, is shared.
+.env
+.env.*
+!.env.example
+
+# Personal study notes, not part of the product.
+lessons/
