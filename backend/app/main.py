@@ -1,8 +1,21 @@
 """Create the FastAPI application."""
 
+from collections.abc import AsyncIterator
+from contextlib import asynccontextmanager
+
 from fastapi import FastAPI
 
-app = FastAPI(title="FDE Simulator")
+from app.config import load_settings
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI) -> AsyncIterator[None]:
+    """Check the settings before the app accepts any requests."""
+    app.state.settings = load_settings()
+    yield
+
+
+app = FastAPI(title="FDE Simulator", lifespan=lifespan)
 
 
 @app.get("/health")
