@@ -8,3 +8,6 @@ Notable changes to FDE Simulator, newest first.
 - Project intent, plan, standards, and working rules
 - Example environment file
 - Ignore rules that keep the private scenario and secrets out of the repo
+- Back end with a health check at /health
+- Settings that are checked at startup, with an error that names what's wrong
+- Automatic checks on every pull request, and weekly package updates
