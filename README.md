@@ -65,6 +65,7 @@ You need [uv](https://docs.astral.sh/uv/getting-started/installation/), which al
 - [INTENT.md](INTENT.md): what we're building and why
 - [PLAN.md](PLAN.md): the build steps, in order
 - [STANDARDS.md](STANDARDS.md): what production quality means here
+- [DECISIONS.md](DECISIONS.md): why I made the main choices
 - [CLAUDE.md](CLAUDE.md): working rules for Claude Code
 
 The full customer scenario is kept out of this repo so students can't read the answers.
