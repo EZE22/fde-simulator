@@ -22,8 +22,7 @@ dev = [
 [tool.pytest.ini_options]
 pythonpath = ["."]
 testpaths = ["tests"]
-addopts = "--cov=app --cov-report=term-missing --cov-fail-under=90"
-
+addopts = "--cov=app --cov=guards --cov-report=term-missing --cov-fail-under=90"
 [tool.mypy]
 strict = true
 plugins = ["pydantic.mypy"]
