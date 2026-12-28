@@ -35,12 +35,15 @@ You need [uv](https://docs.astral.sh/uv/getting-started/installation/), which al
    Copy-Item .env.example .env
    ```
 
-2. Go to the back end and install its packages:
+2. Go to the back end, install its packages, and turn on the Git hooks:
 
    ```powershell
    cd backend
    uv sync
+   uv run pre-commit install
    ```
+
+   The hooks check every commit and push, so a private file or a style problem is caught before it leaves your computer.
 
 3. Start the app, then open http://127.0.0.1:8000/health:
 
