@@ -1,0 +1,11 @@
+# This repo is public, so a private file must be stopped before it is committed.
+repos:
+  - repo: local
+    hooks:
+      - id: block-private-files
+        name: Block private files
+        language: fail
+        entry: "Private file blocked. Unstage it, because this repo is public."
+        files: '(?i)(^|/)(\.env(\..*)?|private_[^/]*)$'
+        # The example file is safe to share because it has no real values.
+        exclude: '(^|/)\.env\.example$'
