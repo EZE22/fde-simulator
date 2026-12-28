@@ -1,0 +1,43 @@
+# This repo is public, so a private file must be stopped before it is committed.
+
+# One install command connects both hooks to Git.
+default_install_hook_types: [pre-commit, pre-push]
+# A hook runs on commits unless it asks for another moment.
+default_stages: [pre-commit]
+repos:
+  - repo: local
+    hooks:
+      - id: block-private-files
+        name: Block private files
+        language: fail
+        entry: "Private file blocked. Unstage it, because this repo is public."
+        files: '(?i)(^|/)(\.env(\..*)?|private_[^/]*)$'
+        # The example file is safe to share because it has no real values.
+        exclude: '(^|/)\.env\.example$'
+      # The same checks as CI, so a problem shows up before the push.
+      - id: lint
+        name: Check style
+        language: unsupported
+        entry: uv run --directory backend ruff check .
+        files: ^backend/
+        pass_filenames: false
+      - id: format
+        name: Check format
+        language: unsupported
+        entry: uv run --directory backend ruff format --check .
+        files: ^backend/
+        pass_filenames: false
+      - id: types
+        name: Check types
+        language: unsupported
+        entry: uv run --directory backend mypy .
+        files: ^backend/
+        pass_filenames: false
+      # A second check, because the commit hook can be skipped.
+      - id: check-push
+        name: Check push
+        language: python
+        entry: python backend/guards/check_push.py
+        stages: [pre-push]
+        always_run: true
+        pass_filenames: false

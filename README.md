@@ -35,12 +35,15 @@ You need [uv](https://docs.astral.sh/uv/getting-started/installation/), which al
    Copy-Item .env.example .env
    ```
 
-2. Go to the back end and install its packages:
+2. Go to the back end, install its packages, and turn on the Git hooks:
 
    ```powershell
    cd backend
    uv sync
+   uv run pre-commit install
    ```
+
+   The hooks check every commit and push, so a private file or a style problem is caught before it leaves your computer.
 
 3. Start the app, then open http://127.0.0.1:8000/health:
 
@@ -62,6 +65,7 @@ You need [uv](https://docs.astral.sh/uv/getting-started/installation/), which al
 - [INTENT.md](INTENT.md): what we're building and why
 - [PLAN.md](PLAN.md): the build steps, in order
 - [STANDARDS.md](STANDARDS.md): what production quality means here
+- [DECISIONS.md](DECISIONS.md): why I made the main choices
 - [CLAUDE.md](CLAUDE.md): working rules for Claude Code
 
 The full customer scenario is kept out of this repo so students can't read the answers.

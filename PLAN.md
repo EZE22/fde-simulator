@@ -17,7 +17,7 @@
    - Test: git status doesn't show .env or private_scenario.md
 3. Build a health check in Python with settings validated at startup. Add GitHub Actions for lint, type checks, tests, and dependency checks. Turn on GitHub branch protection and make those checks required.
    - Test: /health returns "ok", a missing setting gives a clear error, and a failing test blocks the merge
-4. Add the guards: Claude Code hooks and a Git pre-commit hook that also runs lint and type checks. Add the verification skill, which checks STANDARDS.md.
+4. Add the guards: Claude Code hooks, a Git pre-commit hook that blocks private files and runs lint and type checks, and a Git pre-push hook that blocks pushes to main. Add the verification skill, which checks STANDARDS.md.
    - Test: each guard blocks a real attempt to push to main or commit a private file
 5. Build a bare React page that calls the health check, and add front end checks to CI
    - Test: the page shows "ok"
