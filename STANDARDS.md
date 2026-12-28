@@ -6,7 +6,7 @@
 - Comments explain why, not what
 - Back end: Ruff for lint and format, mypy for type checks
 - Front end: TypeScript, ESLint, and Prettier
-- All checks run in CI and in the pre-commit hook
+- All checks run in CI. Style, format, and type checks also run before each commit.
 
 ## Dependencies
 - Pinned versions in a lock file, with runtime and dev dependencies kept separate
