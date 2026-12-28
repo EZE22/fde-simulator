@@ -74,3 +74,11 @@ def test_exit_code_tells_claude_code_what_to_do(
     monkeypatch.setattr("sys.stdin", io.StringIO(message))
 
     assert main() == exit_code
+
+
+def test_unreadable_message_is_an_error(monkeypatch: pytest.MonkeyPatch) -> None:
+    # An error makes Claude Code block the command, because onFailure is "block".
+    monkeypatch.setattr("sys.stdin", io.StringIO("not json"))
+
+    with pytest.raises(json.JSONDecodeError):
+        main()

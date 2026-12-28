@@ -62,3 +62,13 @@ def test_exit_code_tells_git_what_to_do(
     monkeypatch.setattr("guards.check_push.unpushed_files", list)
 
     assert main() == exit_code
+
+
+def test_git_failure_is_an_error(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    # An error makes Git cancel the push, which is safer than guessing.
+    monkeypatch.chdir(tmp_path)
+
+    with pytest.raises(subprocess.CalledProcessError):
+        unpushed_files()
