@@ -1,0 +1,25 @@
+{
+    "hooks": {
+      "PreToolUse": [
+        {
+          "matcher": "Bash|PowerShell",
+          "hooks": [
+            {
+              "type": "command",
+              "command": "uv",
+              "args": [
+                "run",
+                "--directory",
+                "${CLAUDE_PROJECT_DIR}/backend",
+                "python",
+                "-m",
+                "guards.check_command"
+              ],
+              "timeout": 30,
+              "onFailure": "block"
+            }
+          ]
+        }
+      ]
+    }
+  }
