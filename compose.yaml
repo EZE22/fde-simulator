@@ -1,4 +1,4 @@
-# PostgreSQL for this computer only. The live site uses Render Postgres.
+# For this computer and CI only. The live site uses render.yaml.
 services:
   database:
     image: postgres:18.7-alpine
@@ -15,6 +15,19 @@ services:
       test: pg_isready --host 127.0.0.1 --username postgres
       interval: 1s
       retries: 30
+
+  # The same image as the live site. It only starts with "--profile live".
+  app:
+    profiles: [live]
+    build: .
+    environment:
+      ENVIRONMENT: production
+      DATABASE_URL: postgresql://postgres:postgres@database:5432/fde
+    ports:
+      - "127.0.0.1:10000:10000"
+    depends_on:
+      database:
+        condition: service_healthy
 
 volumes:
   database:
