@@ -33,7 +33,7 @@ jobs:
         run: uv run pytest
       - name: Check packages for known security issues
         run: uv run pip-audit
-        
+
   frontend:
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -61,3 +61,24 @@ jobs:
         run: npm run build
       - name: Check packages for known security issues
         run: npm audit
+
+  image:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Build the image
+        run: docker build --tag fde-simulator .
+      - name: Start the app
+        run: >
+          docker run --detach --name app --publish 10000:10000
+          --env ENVIRONMENT=production fde-simulator
+      - name: Check /health
+        run: |
+          curl --silent --fail --retry 10 --retry-delay 1 --retry-all-errors \
+            http://localhost:10000/health | grep '"status":"ok"'
+      - name: Check the page
+        run: curl --silent --fail http://localhost:10000/ | grep "FDE Simulator"
+      - name: Show the app's output if a check failed
+        if: failure()
+        run: docker logs app
