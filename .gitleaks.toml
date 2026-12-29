@@ -1,0 +1,16 @@
+# Gitleaks finds keys and passwords before they reach this public repo.
+[extend]
+useDefault = true
+
+# The built-in rules don't cover database addresses, which hold a password.
+[[rules]]
+id = "database-address"
+description = "Database address with a password"
+regex = '''(?i)\bpostgres(?:ql)?(?:\+\w+)?://[^\s:/@]+:([^\s/@]+)@[^\s/:'"]+'''
+secretGroup = 1
+keywords = ["postgres"]
+
+# Databases on this computer or in CI hold made-up data, so their passwords aren't secret.
+[[rules.allowlists]]
+regexTarget = "match"
+regexes = ['''@(?:localhost|127\.0\.0\.1)$''']
