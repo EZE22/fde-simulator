@@ -4,7 +4,7 @@ A practice tool for people learning to be Forward Deployed Engineers (FDEs). Stu
 
 ## Status
 
-In development. The back end has a health check, and the practice meeting isn't built yet.
+In development. A bare web page checks that the back end is running, and the practice meeting isn't built yet.
 
 ## How release 1 works
 
@@ -27,7 +27,7 @@ All customers and data are fictional.
 
 ## Setup, run, and test
 
-You need [uv](https://docs.astral.sh/uv/getting-started/installation/), which also installs Python for you.
+You need [uv](https://docs.astral.sh/uv/getting-started/installation/), which also installs Python for you, and [Node.js](https://nodejs.org/) 26.
 
 1. In the project folder, copy the example settings:
 
@@ -45,19 +45,39 @@ You need [uv](https://docs.astral.sh/uv/getting-started/installation/), which al
 
    The hooks check every commit and push, so a private file or a style problem is caught before it leaves your computer.
 
-3. Start the app, then open http://127.0.0.1:8000/health:
+3. Start the back end:
 
    ```powershell
    uv run --env-file ../.env uvicorn app.main:app --reload
    ```
 
-4. Run the checks:
+4. In a second terminal, go to the project folder, install the front end packages, and start the page:
+
+   ```powershell
+   cd frontend
+   npm ci
+   npm run dev
+   ```
+
+5. Open http://localhost:5173. The page shows "ok" when it can reach the back end.
+
+6. Run the back end checks from `backend`:
 
    ```powershell
    uv run ruff check .
    uv run ruff format --check .
    uv run mypy .
    uv run pytest
+   ```
+
+7. Run the front end checks from `frontend`:
+
+   ```powershell
+   npm run lint
+   npm run format:check
+   npm run types
+   npm test
+   npm run build
    ```
 
 ## Project documents
