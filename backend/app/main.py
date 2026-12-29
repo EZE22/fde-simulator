@@ -16,8 +16,12 @@ router = APIRouter()
 
 @asynccontextmanager
 async def lifespan(app: FastAPI) -> AsyncIterator[None]:
-    """Check the settings before the app accepts any requests."""
-    app.state.settings = load_settings()
+    """Check the settings and the page before the app accepts any requests."""
+    settings = load_settings()
+    app.state.settings = settings
+    # Vite serves the page during development.
+    if settings.environment == "production":
+        app.frontend("/", directory=PAGE_DIR)
     yield
 
 
