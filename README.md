@@ -4,7 +4,9 @@ A practice tool for people learning to be Forward Deployed Engineers (FDEs). Stu
 
 ## Status
 
-In development. A bare web page checks that the back end is running, and it's ready to deploy to Render. The practice meeting isn't built yet.
+In development. The live site is https://fde-simulator.onrender.com. For now, it's a bare web page that checks that the back end is running. The practice meeting isn't built yet.
+
+The site sleeps when nobody is using it, so the first visit can take about a minute.
 
 ## How release 1 works
 
