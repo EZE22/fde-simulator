@@ -10,7 +10,7 @@ The main choices so far, and why we made them. Newest first.
 ## Check the server's answer before using it (step 5)
 - **Choice:** The page shows "ok" only if the request works within 5 seconds and the answer is what we expect.
 - **Why:** TypeScript types are gone when the page runs, so they can't catch a bad answer.
-- **Cost:** Every problem shows the same message, so finding the cause means looking at the logs.
+- **Cost:** Every problem shows the same message, so finding the cause means opening the browser's developer tools.
 
 ## Use ESLint and stay on TypeScript 6 (step 5)
 - **Choice:** ESLint replaces the Oxlint setup that comes with Vite, and TypeScript stays below 6.1.
