@@ -26,6 +26,11 @@ dev = [
 pythonpath = ["."]
 testpaths = ["tests"]
 addopts = "--cov=app --cov=guards --cov-report=term-missing --cov-fail-under=90"
+
 [tool.mypy]
 strict = true
 plugins = ["pydantic.mypy"]
+
+[tool.alembic]
+script_location = "%(here)s/migrations"
+prepend_sys_path = ["."]
