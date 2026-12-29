@@ -24,9 +24,12 @@ class Project(Base):
 
 def save_project(session: Session, name: str) -> Project:
     """Save a new project."""
-    raise NotImplementedError
+    project = Project(name=name)
+    session.add(project)
+    session.commit()
+    return project
 
 
 def get_project(session: Session, project_id: UUID) -> Project | None:
     """Find a project, or return None if there isn't one."""
-    raise NotImplementedError
+    return session.get(Project, project_id)
