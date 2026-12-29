@@ -2,7 +2,7 @@
 
 from typing import Literal
 
-from pydantic import ValidationError
+from pydantic import PostgresDsn, Secret, ValidationError
 from pydantic_settings import BaseSettings
 
 
@@ -14,6 +14,8 @@ class Settings(BaseSettings):
     """Every setting the back end needs."""
 
     environment: Literal["development", "test", "production"]
+    # Secret keeps the password hidden if the settings are ever printed.
+    database_url: Secret[PostgresDsn]
 
 
 def load_settings() -> Settings:

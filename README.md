@@ -29,7 +29,7 @@ All customers and data are fictional.
 
 ## Setup, run, and test
 
-You need [uv](https://docs.astral.sh/uv/getting-started/installation/), which also installs Python for you, and [Node.js](https://nodejs.org/) 26.
+You need [uv](https://docs.astral.sh/uv/getting-started/installation/), which also installs Python for you, [Node.js](https://nodejs.org/) 26, and [Docker](https://docs.docker.com/get-started/get-docker/), which runs the database.
 
 1. In the project folder, copy the example settings:
 
@@ -47,13 +47,20 @@ You need [uv](https://docs.astral.sh/uv/getting-started/installation/), which al
 
    The hooks check every commit and push, so a private file or a style problem is caught before it leaves your computer.
 
-3. Start the back end:
+3. Start the database and create its tables:
+
+   ```powershell
+   docker compose up --detach --wait
+   uv run --env-file ../.env alembic upgrade head
+   ```
+
+4. Start the back end:
 
    ```powershell
    uv run --env-file ../.env uvicorn app.main:app --reload
    ```
 
-4. In a second terminal, go to the project folder, install the front end packages, and start the page:
+5. In a second terminal, go to the project folder, install the front end packages, and start the page:
 
    ```powershell
    cd frontend
@@ -61,9 +68,9 @@ You need [uv](https://docs.astral.sh/uv/getting-started/installation/), which al
    npm run dev
    ```
 
-5. Open http://localhost:5173. The page shows "ok" when it can reach the back end.
+6. Open http://localhost:5173. The page shows "ok" when it can reach the back end.
 
-6. Run the back end checks from `backend`:
+7. Run the back end checks from `backend`. The tests use their own database, so they never touch your data:
 
    ```powershell
    uv run ruff check .
@@ -72,7 +79,7 @@ You need [uv](https://docs.astral.sh/uv/getting-started/installation/), which al
    uv run pytest
    ```
 
-7. Run the front end checks from `frontend`:
+8. Run the front end checks from `frontend`:
 
    ```powershell
    npm run lint
@@ -84,18 +91,40 @@ You need [uv](https://docs.astral.sh/uv/getting-started/installation/), which al
 
 ## Run it the way the live site does
 
-You need [Docker](https://docs.docker.com/get-started/get-docker/). In the project folder, build the image and start it, then open http://localhost:10000:
+In the project folder, build the image and start it with the database, then open http://localhost:10000:
 
 ```powershell
-docker build --tag fde-simulator .
-docker run --rm -it --publish 10000:10000 --env ENVIRONMENT=production fde-simulator
+docker compose --profile live up --build --detach --wait
 ```
 
-One image holds the page and the back end. Press Ctrl+C to stop it.
+One image holds the page and the back end. To stop it:
+
+```powershell
+docker compose stop app
+```
+
+## Change the database
+
+Tables only change through migrations, which are numbered files in `backend/migrations/versions`. Run these from `backend`:
+
+1. Change the table class, such as `Project` in `app/projects.py`.
+2. Let Alembic write a draft, using the next number:
+
+   ```powershell
+   uv run --env-file ../.env alembic revision --autogenerate --rev-id 0002 --message "Say what changes"
+   ```
+
+3. Read every line of the draft and fix it. Only add things, because an older version of the app must still work after a rollback.
+4. Update your own database, then run the tests:
+
+   ```powershell
+   uv run --env-file ../.env alembic upgrade head
+   uv run pytest
+   ```
 
 ## Deploy and roll back
 
-Render reads its settings from [render.yaml](render.yaml). When a pull request is merged and CI passes on `main`, Render builds the image and deploys it. If the new version fails its health check, the old one stays up.
+Render reads its settings from [render.yaml](render.yaml). When a pull request is merged and CI passes on `main`, Render builds the image and deploys it. The new version updates the database before it starts. If that or the health check fails, the old version stays up.
 
 To go back to an earlier version:
 
@@ -104,7 +133,9 @@ To go back to an earlier version:
 3. Fix the problem in a pull request.
 4. Before you merge it, turn **Auto-Deploy** back on in **Settings**. A rollback turns it off, so the fix wouldn't go out.
 
-The free plan keeps old versions for 7 days.
+A rollback doesn't change the database. The free plan keeps old versions for 7 days.
+
+The free database expires 30 days after it was created and has no backups, so it only holds made-up data.
 
 ## Project documents
 

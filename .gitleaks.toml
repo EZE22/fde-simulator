@@ -11,6 +11,7 @@ secretGroup = 1
 keywords = ["postgres"]
 
 # Databases on this computer or in CI hold made-up data, so their passwords aren't secret.
+# "database" is the name in compose.yaml, and it doesn't work anywhere else.
 [[rules.allowlists]]
 regexTarget = "match"
-regexes = ['''@(?:localhost|127\.0\.0\.1)$''']
+regexes = ['''@(?:localhost|127\.0\.0\.1|database)$''']

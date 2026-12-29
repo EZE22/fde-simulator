@@ -19,3 +19,5 @@ Notable changes to FDE Simulator, newest first.
 - One Docker image that runs the page and the back end, built and checked on every pull request
 - Hosting settings for Render, with steps to deploy and roll back
 - Secret scanning before each commit, and of the whole Git history on every pull request
+- A PostgreSQL database with a projects table, changed only through migrations that run before the app starts
+- Tests that use a real database on your computer and on every pull request
