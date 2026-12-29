@@ -5,6 +5,12 @@ default_install_hook_types: [pre-commit, pre-push]
 # A hook runs on commits unless it asks for another moment.
 default_stages: [pre-commit]
 repos:
+  # Looks inside files. The check below only looks at their names.
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: 83d9cd684c87d95d656c1458ef04895a7f1cbd8e # v8.30.1
+    hooks:
+      - id: gitleaks
+        name: Block secrets
   - repo: local
     hooks:
       - id: block-private-files
