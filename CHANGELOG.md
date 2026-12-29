@@ -16,3 +16,5 @@ Notable changes to FDE Simulator, newest first.
 - A Claude Code skill that checks a branch against STANDARDS.md
 - A web page that shows if the back end is running, with a clear message when it can't be reached
 - Front end checks on every pull request and before each commit, and weekly updates for its packages
+- One Docker image that runs the page and the back end, built and checked on every pull request
+- Hosting settings for Render, with steps to deploy and roll back

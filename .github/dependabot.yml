@@ -28,3 +28,18 @@ updates:
       interval: weekly
     commit-message:
       prefix: chore
+  - package-ecosystem: docker
+    directory: /
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: chore
+    groups:
+      base-images:
+        patterns: ["*"]
+    ignore:
+      # CI and the image must use the same version, so change both by hand.
+      - dependency-name: python
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
+      - dependency-name: node
+        update-types: ["version-update:semver-major"]
