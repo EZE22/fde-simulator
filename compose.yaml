@@ -1,0 +1,20 @@
+# PostgreSQL for this computer only. The live site uses Render Postgres.
+services:
+  database:
+    image: postgres:18.7-alpine
+    environment:
+      # Made up. It only protects made-up data on this computer.
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: fde
+    ports:
+      # 127.0.0.1 keeps other computers on the network out.
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - database:/var/lib/postgresql
+    healthcheck:
+      test: pg_isready --host 127.0.0.1 --username postgres
+      interval: 1s
+      retries: 30
+
+volumes:
+  database:
