@@ -1,0 +1,15 @@
+# Hosting settings for Render, kept here so they are reviewed like code.
+services:
+  - type: web
+    name: fde-simulator
+    runtime: docker
+    # Free servers sleep. Move to a paid plan before the pilot (see PLAN.md).
+    plan: free
+    region: virginia
+    branch: main
+    healthCheckPath: /health
+    # A commit that fails CI is never deployed.
+    autoDeployTrigger: checksPass
+    envVars:
+      - key: ENVIRONMENT
+        value: production
