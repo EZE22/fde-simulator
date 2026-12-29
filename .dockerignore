@@ -1,0 +1,14 @@
+# Ignore everything, then allow only what the image needs. A new private file
+# stays out even if nobody remembers to list it.
+*
+!backend/app
+!backend/pyproject.toml
+!backend/uv.lock
+!frontend
+
+# These can hide inside the allowed folders.
+**/.env*
+**/private_*
+**/__pycache__
+frontend/node_modules
+frontend/dist
