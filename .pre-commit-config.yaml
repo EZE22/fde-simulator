@@ -33,6 +33,24 @@ repos:
         entry: uv run --directory backend mypy .
         files: ^backend/
         pass_filenames: false
+      - id: frontend-lint
+        name: Check front end style
+        language: unsupported
+        entry: npm --prefix frontend run lint
+        files: ^frontend/
+        pass_filenames: false
+      - id: frontend-format
+        name: Check front end format
+        language: unsupported
+        entry: npm --prefix frontend run format:check
+        files: ^frontend/
+        pass_filenames: false
+      - id: frontend-types
+        name: Check front end types
+        language: unsupported
+        entry: npm --prefix frontend run types
+        files: ^frontend/
+        pass_filenames: false
       # A second check, because the commit hook can be skipped.
       - id: check-push
         name: Check push
