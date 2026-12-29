@@ -17,11 +17,13 @@ COPY backend/pyproject.toml backend/uv.lock ./
 RUN --mount=from=uv,source=/uv,target=/bin/uv \
     uv sync --locked --no-dev --no-cache --no-python-downloads --compile-bytecode
 COPY backend/app ./app
+COPY backend/migrations ./migrations
 COPY --from=page /page/dist ./page
 
 # If someone breaks into the app, they don't get administrator rights.
 RUN useradd --system app
 USER app
 
-# Render sends traffic to port 10000 unless told otherwise.
-CMD ["/srv/.venv/bin/uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "10000"]
+# The database must be ready for this version before the app starts. "exec" lets
+# the app receive Render's stop signal. Render sends traffic to port 10000.
+CMD ["sh", "-c", ".venv/bin/python -m app.migrate && exec .venv/bin/uvicorn app.main:app --host 0.0.0.0 --port 10000"]

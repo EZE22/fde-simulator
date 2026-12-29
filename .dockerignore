@@ -2,6 +2,7 @@
 # stays out even if nobody remembers to list it.
 *
 !backend/app
+!backend/migrations
 !backend/pyproject.toml
 !backend/uv.lock
 !frontend
