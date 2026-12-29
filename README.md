@@ -4,7 +4,7 @@ A practice tool for people learning to be Forward Deployed Engineers (FDEs). Stu
 
 ## Status
 
-In development. A bare web page checks that the back end is running, and the practice meeting isn't built yet.
+In development. A bare web page checks that the back end is running, and it's ready to deploy to Render. The practice meeting isn't built yet.
 
 ## How release 1 works
 
@@ -79,6 +79,30 @@ You need [uv](https://docs.astral.sh/uv/getting-started/installation/), which al
    npm test
    npm run build
    ```
+
+## Run it the way the live site does
+
+You need [Docker](https://docs.docker.com/get-started/get-docker/). In the project folder, build the image and start it, then open http://localhost:10000:
+
+```powershell
+docker build --tag fde-simulator .
+docker run --rm -it --publish 10000:10000 --env ENVIRONMENT=production fde-simulator
+```
+
+One image holds the page and the back end. Press Ctrl+C to stop it.
+
+## Deploy and roll back
+
+Render reads its settings from [render.yaml](render.yaml). When a pull request is merged and CI passes on `main`, Render builds the image and deploys it. If the new version fails its health check, the old one stays up.
+
+To go back to an earlier version:
+
+1. In the Render dashboard, open the service and go to **Deploys**.
+2. Find the last good deploy, click **Rollback**, and confirm.
+3. Fix the problem in a pull request.
+4. Before you merge it, turn **Auto-Deploy** back on in **Settings**. A rollback turns it off, so the fix wouldn't go out.
+
+The free plan keeps old versions for 7 days.
 
 ## Project documents
 

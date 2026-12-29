@@ -2,10 +2,25 @@
 
 The main choices so far, and why we made them. Newest first.
 
+## Serve the page from Python on the live site (step 6)
+- **Choice:** One Docker image holds the built page and the back end, at one address.
+- **Why:** There's one thing to deploy, test, and roll back, and the page and back end always match.
+- **Cost:** A small change to the page means building and deploying everything again.
+
+## Allow files into the image one by one (step 6)
+- **Choice:** .dockerignore blocks everything, then allows only the files the app needs.
+- **Why:** A new private file stays out of the image even if nobody remembers to block it.
+- **Cost:** A new folder that the app needs has to be added to the list, or the build fails.
+
+## Host on Render's free plan for now (step 6)
+- **Choice:** The hosting settings are in render.yaml, and Render deploys main only after CI passes.
+- **Why:** Settings get reviewed like code, and there's nothing to pay for before students use it.
+- **Cost:** The app sleeps after 15 minutes, and waking it takes about a minute. It needs a paid plan before the pilot.
+
 ## Send health checks through Vite during development (step 5)
 - **Choice:** Vite passes /health to the back end, so the browser only sees one address.
 - **Why:** The back end doesn't need extra rules about which sites can call it.
-- **Cost:** It only works during development. Step 6 decides how the live site does it.
+- **Cost:** It only works during development. On the live site, Python serves the page instead.
 
 ## Check the server's answer before using it (step 5)
 - **Choice:** The page shows "ok" only if the request works within 5 seconds and the answer is what we expect.
