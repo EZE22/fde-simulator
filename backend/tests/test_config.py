@@ -33,3 +33,38 @@ def test_app_starts_when_settings_are_valid(monkeypatch: pytest.MonkeyPatch) -> 
 
     with TestClient(app) as client:
         assert client.get("/health").status_code == 200
+
+
+def test_app_does_not_start_without_a_database_address(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """A missing database must stop a deploy, not a student's meeting."""
+    monkeypatch.setenv("ENVIRONMENT", "test")
+    monkeypatch.delenv("DATABASE_URL")
+
+    with pytest.raises(SettingsError, match="DATABASE_URL"), TestClient(app):
+        pass
+
+
+def test_wrong_database_address_hides_the_password(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """The error names the setting, but never shows the password."""
+    monkeypatch.setenv("ENVIRONMENT", "test")
+    monkeypatch.setenv("DATABASE_URL", "mysql://app:made-up@localhost/fde")
+
+    with pytest.raises(SettingsError, match="DATABASE_URL") as caught:
+        load_settings()
+
+    assert "made-up" not in str(caught.value)
+
+
+def test_printed_settings_hide_the_password(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Settings that end up in a log must not give away the password."""
+    monkeypatch.setenv("ENVIRONMENT", "test")
+    monkeypatch.setenv("DATABASE_URL", "postgresql://app:made-up@localhost/fde")
+
+    printed = repr(load_settings())
+
+    assert "database_url" in printed
+    assert "made-up" not in printed
