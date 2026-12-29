@@ -2,6 +2,16 @@
 
 The main choices so far, and why we made them. Newest first.
 
+## Scan for secrets with Gitleaks (before step 7)
+- **Choice:** Gitleaks checks each commit on the computer, and CI checks the whole history. Our own rule also finds database addresses with passwords.
+- **Why:** The other hooks only check file names. It's free, stable, and works the same way in both places.
+- **Cost:** Its author only makes security fixes now, so we may need to move to Betterleaks for new kinds of keys. We update its version by hand in two places.
+
+## Replace a leaked secret right away (before step 7)
+- **Choice:** If a secret is pushed, we replace it at the service that made it. Deleting the file isn't enough.
+- **Why:** The repo is public, so anyone may have copied it, and it stays in the Git history.
+- **Cost:** CI keeps failing until the old secret is removed from the history or added to a list of known findings.
+
 ## Serve the page from Python on the live site (step 6)
 - **Choice:** One Docker image holds the built page and the back end, at one address.
 - **Why:** There's one thing to deploy, test, and roll back, and the page and back end always match.
