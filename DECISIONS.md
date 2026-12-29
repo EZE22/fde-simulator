@@ -2,6 +2,31 @@
 
 The main choices so far, and why we made them. Newest first.
 
+## Use SQLAlchemy and Alembic (step 7)
+- **Choice:** Python classes describe the tables, and Alembic drafts the migrations that change them. A test fails if the two don't match.
+- **Why:** Both are stable and widely used. SQLModel is simpler, but it hasn't reached version 1.0.
+- **Cost:** Alembic's drafts can be wrong, so someone has to read every line.
+
+## Run migrations when the container starts (step 7)
+- **Choice:** The container updates the database, then starts the app. If the update fails, the app doesn't start.
+- **Why:** Render's free plan has no separate step for this, and the old version stays up if something goes wrong.
+- **Cost:** It only suits one server. With more than one, two could try to update the database at the same time.
+
+## Only add things in a migration (step 7)
+- **Choice:** A migration can add tables and columns, but not rename or remove what an older version uses.
+- **Why:** A rollback brings back old code but not the old database, so the old code must still work.
+- **Cost:** Removing something takes two releases: one to stop using it, and a later one to remove it.
+
+## Test with a real database (step 7)
+- **Choice:** Tests use PostgreSQL in Docker, on the computer and in CI, and build their tables with the real migrations.
+- **Why:** A simpler stand-in like SQLite behaves differently, so it could hide a problem.
+- **Cost:** Docker has to be running before the tests.
+
+## Start with Render's free database (step 7)
+- **Choice:** The database is in render.yaml, and only our own services on Render can reach it.
+- **Why:** It costs nothing while we only have made-up data.
+- **Cost:** It has no backups and expires after 30 days, and the site can't start without it. We need a paid one before then.
+
 ## Scan for secrets with Gitleaks (before step 7)
 - **Choice:** Gitleaks checks each commit on the computer, and CI checks the whole history. Our own rule also finds database addresses with passwords.
 - **Why:** The other hooks only check file names. It's free, stable, and works the same way in both places.
