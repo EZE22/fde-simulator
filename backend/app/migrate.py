@@ -32,5 +32,10 @@ def update_database() -> None:
     command.upgrade(config, "head")
 
 
+def add_first_trainer() -> None:
+    """Invite the person who invites everyone else."""
+    raise NotImplementedError
+
+
 if __name__ == "__main__":
     update_database()
