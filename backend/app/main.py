@@ -35,6 +35,10 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     # Vite serves the page during development.
     if settings.environment == "production":
         app.frontend("/", directory=PAGE_DIR)
+    else:
+        app.openapi_url = "/openapi.json"
+        app.docs_url = "/docs"
+        app.setup()
     yield
     app.state.engine.dispose()
 
@@ -53,7 +57,10 @@ def read_me(person: SignedIn) -> Me:
 
 def create_app() -> FastAPI:
     """Build a new app, so each test can start with a clean one."""
-    new_app = FastAPI(title="FDE Simulator", lifespan=lifespan)
+    # The docs list every endpoint, so they stay off unless lifespan adds them.
+    new_app = FastAPI(
+        title="FDE Simulator", lifespan=lifespan, openapi_url=None, docs_url=None
+    )
     new_app.include_router(router)
     return new_app
 
