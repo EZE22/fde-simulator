@@ -101,3 +101,18 @@ def test_trainer_email_becomes_lower_case(monkeypatch: pytest.MonkeyPatch) -> No
 
     assert email.get_secret_value() == "trainer@example.com"
     assert "example.com" not in repr(email)
+
+
+@pytest.mark.parametrize("value", [None, ""], ids=["missing", "empty"])
+def test_app_does_not_start_without_a_firebase_project(
+    monkeypatch: pytest.MonkeyPatch, value: str | None
+) -> None:
+    """Without it, nobody could sign in."""
+    monkeypatch.setenv("ENVIRONMENT", "test")
+    if value is None:
+        monkeypatch.delenv("FIREBASE_PROJECT_ID", raising=False)
+    else:
+        monkeypatch.setenv("FIREBASE_PROJECT_ID", value)
+
+    with pytest.raises(SettingsError, match="FIREBASE_PROJECT_ID"), TestClient(app):
+        pass

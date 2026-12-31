@@ -20,6 +20,7 @@ def required_settings(monkeypatch: pytest.MonkeyPatch) -> None:
     """Give every test the settings that the app needs to start."""
     monkeypatch.setenv("DATABASE_URL", f"{SERVER}/fde_test")
     monkeypatch.setenv("FIRST_TRAINER_EMAIL", TRAINER)
+    monkeypatch.setenv("FIREBASE_PROJECT_ID", "fde-test")
 
 
 @pytest.fixture(scope="session")
@@ -40,6 +41,7 @@ def engine(alembic_config: Config) -> Iterator[Engine]:
         patch.setenv("ENVIRONMENT", "test")
         patch.setenv("DATABASE_URL", f"{SERVER}/fde_test")
         patch.setenv("FIRST_TRAINER_EMAIL", TRAINER)
+        patch.setenv("FIREBASE_PROJECT_ID", "fde-test")
         command.upgrade(alembic_config, "head")
         test_engine = create_database_engine(load_settings())
     yield test_engine
