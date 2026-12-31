@@ -81,6 +81,8 @@ p {
 
 .stack {
   display: grid;
+  /* Without this, a wide table would stretch the page on a phone. */
+  grid-template-columns: minmax(0, 1fr);
   gap: 1.25rem;
 }
 
@@ -102,7 +104,8 @@ label {
   font-weight: 600;
 }
 
-input {
+input,
+select {
   width: 100%;
   min-height: 2.75rem;
   padding: 0 0.75rem;
@@ -206,4 +209,43 @@ button:disabled {
     align-content: start;
     padding-block: 2rem;
   }
+}
+
+a {
+  color: var(--action);
+}
+
+/* A form on one line, which wraps on small screens. */
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 1rem;
+}
+
+.row .field:first-child {
+  flex: 1 1 16rem;
+}
+
+/* Wide tables scroll by themselves, so the page never does. */
+.table {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 0.625rem 1rem;
+  text-align: left;
+}
+
+tbody tr {
+  border-top: 1px solid var(--line);
 }

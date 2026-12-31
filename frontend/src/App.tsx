@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react'
 import { auth } from './firebase.ts'
 import { readMe, type Person } from './readMe.ts'
 import { SignInPage } from './SignInPage.tsx'
+import { TrainerPage } from './TrainerPage.tsx'
 
 type View = 'loading' | 'signed-out' | 'not-invited' | 'failed' | Person
 
@@ -17,7 +18,7 @@ export function App() {
       return
     }
     setView('loading')
-    const answer = await readMe(user)
+    const answer = await readMe()
     // They may have signed out while we waited for the answer.
     if (auth.currentUser === user) {
       setView(answer)
@@ -43,8 +44,16 @@ export function App() {
           {signOutButton}
         </header>
         <main className="content stack">
-          <h2>You're in</h2>
-          <p className="hint">Your first customer brief will show up here.</p>
+          {view.role === 'trainer' ? (
+            <TrainerPage myEmail={view.email} />
+          ) : (
+            <>
+              <h2>You're in</h2>
+              <p className="hint">
+                Your first customer brief will show up here.
+              </p>
+            </>
+          )}
         </main>
       </>
     )

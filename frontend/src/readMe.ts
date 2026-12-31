@@ -1,19 +1,12 @@
-import type { User } from 'firebase/auth'
+import { callApi } from './callApi.ts'
 
-const TIME_LIMIT_MS = 5000
-
-export type Person = { email: string; role: 'student' | 'trainer' }
+export type Role = 'student' | 'trainer'
+export type Person = { email: string; role: Role }
 
 /** Ask the back end who this is. Only the back end decides who gets in. */
-export async function readMe(
-  user: User,
-): Promise<Person | 'not-invited' | 'failed'> {
+export async function readMe(): Promise<Person | 'not-invited' | 'failed'> {
   try {
-    const token = await user.getIdToken()
-    const response = await fetch('/api/me', {
-      headers: { Authorization: `Bearer ${token}` },
-      signal: AbortSignal.timeout(TIME_LIMIT_MS),
-    })
+    const response = await callApi('/api/me')
     if (response.status === 403) {
       return 'not-invited'
     }
@@ -25,7 +18,7 @@ export async function readMe(
 }
 
 /** Check the answer itself, because types don't exist when the page runs. */
-function isPerson(body: unknown): body is Person {
+export function isPerson(body: unknown): body is Person {
   return (
     typeof body === 'object' &&
     body !== null &&
