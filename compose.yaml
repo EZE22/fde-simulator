@@ -24,6 +24,7 @@ services:
       ENVIRONMENT: production
       DATABASE_URL: postgresql://postgres:postgres@database:5432/fde
       FIRST_TRAINER_EMAIL: trainer@example.com
+      FIREBASE_PROJECT_ID: fde-simulator
     ports:
       - "127.0.0.1:10000:10000"
     depends_on:
