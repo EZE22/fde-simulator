@@ -16,6 +16,8 @@ class Settings(BaseSettings):
     environment: Literal["development", "test", "production"]
     # Secret keeps the password hidden if the settings are ever printed.
     database_url: Secret[PostgresDsn]
+    # Secret here too, because the logs must not show a real email.
+    first_trainer_email: Secret[str] = Secret("")
 
 
 def load_settings() -> Settings:

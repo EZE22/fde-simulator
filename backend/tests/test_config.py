@@ -68,3 +68,36 @@ def test_printed_settings_hide_the_password(monkeypatch: pytest.MonkeyPatch) -> 
 
     assert "database_url" in printed
     assert "made-up" not in printed
+
+
+def test_app_does_not_start_without_a_first_trainer(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Without a trainer, nobody could invite anyone."""
+    monkeypatch.setenv("ENVIRONMENT", "test")
+    monkeypatch.delenv("FIRST_TRAINER_EMAIL", raising=False)
+
+    with pytest.raises(SettingsError, match="FIRST_TRAINER_EMAIL"), TestClient(app):
+        pass
+
+
+def test_wrong_trainer_email_is_hidden(monkeypatch: pytest.MonkeyPatch) -> None:
+    """A mistyped email could still be a real person's name."""
+    monkeypatch.setenv("ENVIRONMENT", "test")
+    monkeypatch.setenv("FIRST_TRAINER_EMAIL", "sam.example.com")
+
+    with pytest.raises(SettingsError, match="FIRST_TRAINER_EMAIL") as caught:
+        load_settings()
+
+    assert "sam" not in str(caught.value)
+
+
+def test_trainer_email_becomes_lower_case(monkeypatch: pytest.MonkeyPatch) -> None:
+    """The database only accepts lower case."""
+    monkeypatch.setenv("ENVIRONMENT", "test")
+    monkeypatch.setenv("FIRST_TRAINER_EMAIL", " Trainer@Example.com ")
+
+    email = load_settings().first_trainer_email
+
+    assert email.get_secret_value() == "trainer@example.com"
+    assert "example.com" not in repr(email)
