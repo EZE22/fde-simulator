@@ -1,9 +1,11 @@
 """Load settings from environment variables and check them."""
 
-from typing import Literal
+from typing import Annotated, Literal
 
-from pydantic import PostgresDsn, Secret, ValidationError
+from pydantic import PostgresDsn, Secret, StringConstraints, ValidationError
 from pydantic_settings import BaseSettings
+
+from app.emails import Email
 
 
 class SettingsError(Exception):
@@ -16,6 +18,10 @@ class Settings(BaseSettings):
     environment: Literal["development", "test", "production"]
     # Secret keeps the password hidden if the settings are ever printed.
     database_url: Secret[PostgresDsn]
+    # Secret here too, because the logs must not show a real email.
+    first_trainer_email: Secret[Email]
+    # Tokens made for any other Firebase project are refused.
+    firebase_project_id: Annotated[str, StringConstraints(min_length=1)]
 
 
 def load_settings() -> Settings:

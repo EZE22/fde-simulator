@@ -2,6 +2,46 @@
 
 The main choices so far, and why we made them. Newest first.
 
+## Let our database decide who gets in (step 8)
+- **Choice:** Firebase checks the password and proves who someone is. Our invite list decides if they're allowed in and what their role is, and we look it up on every request.
+- **Why:** Removing someone works on their next request, even though their Firebase token lasts up to an hour. We never see or store a password.
+- **Cost:** Each person is in two places. A trainer adds them to the list, and someone creates their account in the Firebase console.
+
+## Rely on two Firebase settings instead of verified emails (step 8)
+- **Choice:** We trust the email in a token without asking if it was verified. This is only safe while self sign-up is off and email enumeration protection is on.
+- **Why:** We create every account by hand, so nobody can sign up with someone else's email. The second setting stops people from changing their email without proving that they own the new one.
+- **Cost:** Our code can't see these settings. If either one changes, someone could take over a trainer's invite, so check both before each release.
+
+## Check tokens with Google's public keys (step 8)
+- **Choice:** PyJWT checks each token with Google's public keys and our project ID. There's no service account key.
+- **Why:** Anyone who stole a service account key could control our Firebase project, and we don't need one. Firebase's own package also brings in packages for services we don't use.
+- **Cost:** Turning off an account in Firebase can take up to an hour to work. Removing the person from our invite list works at once.
+
+## Add the first trainer from a setting (step 8)
+- **Choice:** The app adds FIRST_TRAINER_EMAIL to the invite list each time it starts.
+- **Why:** Someone has to invite everyone else, and a real email can't be in a public repo. If every trainer is removed by mistake, a restart fixes it.
+- **Cost:** If another trainer removes that person, they come back at the next restart. To remove them for good, change the setting first.
+
+## Put the Firebase web key in the code (step 8)
+- **Choice:** The page's web key is in the public repo, and Gitleaks allows only that exact value.
+- **Why:** Every visitor's browser gets this key anyway. Firebase says it's safe to share if it only works for Firebase services, and ours does.
+- **Cost:** Anyone can use it to try passwords or ask for reset emails, so we depend on Firebase's own limits. A new key has to be changed in two files.
+
+## Sign people out when the tab closes (step 8)
+- **Choice:** A sign-in lasts through a refresh, but not after the tab is closed.
+- **Why:** Students may share a classroom computer.
+- **Cost:** People sign in more often, and once for each tab.
+
+## Keep emails out of the logs (step 8)
+- **Choice:** Database errors leave out the rejected row, and web addresses use a random ID instead of an email.
+- **Why:** PostgreSQL puts the whole row in some errors, and servers log every address.
+- **Cost:** An error shows which rule was broken, but not who it was about, so finding the cause can take longer.
+
+## Hide the API docs on the live site (step 8)
+- **Choice:** FastAPI's docs pages only work during development and in tests.
+- **Why:** They list every endpoint, which gives strangers a map. The checks on each endpoint are the real protection.
+- **Cost:** To try an endpoint by hand, you have to run the app on your computer.
+
 ## Find leaked facts with a private phrase list (before step 8)
 - **Choice:** A script looks for a private list of phrases in every new commit before it's pushed. It shows where a match is, never the phrase. Claude Code's file tools are blocked from the list and the scenario.
 - **Why:** The check-standards skill told Claude to open the scenario, which put the hidden facts in the chat. The script doesn't need the scenario at all.
@@ -57,13 +97,13 @@ The main choices so far, and why we made them. Newest first.
 - **Why:** Settings get reviewed like code, and there's nothing to pay for before students use it.
 - **Cost:** The app sleeps after 15 minutes, and waking it takes about a minute. It needs a paid plan before the pilot.
 
-## Send health checks through Vite during development (step 5)
-- **Choice:** Vite passes /health to the back end, so the browser only sees one address.
+## Send back end requests through Vite during development (step 5)
+- **Choice:** Vite passes /api to the back end, so the browser only sees one address.
 - **Why:** The back end doesn't need extra rules about which sites can call it.
 - **Cost:** It only works during development. On the live site, Python serves the page instead.
 
 ## Check the server's answer before using it (step 5)
-- **Choice:** The page shows "ok" only if the request works within 5 seconds and the answer is what we expect.
+- **Choice:** The page uses an answer only if it arrives within 5 seconds and looks the way we expect.
 - **Why:** TypeScript types are gone when the page runs, so they can't catch a bad answer.
 - **Cost:** Every problem shows the same message, so finding the cause means opening the browser's developer tools.
 

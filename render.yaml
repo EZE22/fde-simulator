@@ -27,3 +27,9 @@ services:
         fromDatabase:
           name: fde-simulator-db
           property: connectionString
+      # A real person's email, so it's typed into the Render dashboard by hand.
+      - key: FIRST_TRAINER_EMAIL
+        sync: false
+      # Not secret. The page shows it to everyone who signs in.
+      - key: FIREBASE_PROJECT_ID
+        value: fde-simulator

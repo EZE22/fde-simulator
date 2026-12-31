@@ -4,7 +4,7 @@ A practice tool for people learning to be Forward Deployed Engineers (FDEs). Stu
 
 ## Status
 
-In development. The live site is https://fde-simulator.onrender.com. For now, it's a bare web page that checks that the back end is running. The practice meeting isn't built yet.
+In development. The live site is https://fde-simulator.onrender.com. Invited people can sign in, and trainers can manage the invite list. The practice meeting isn't built yet.
 
 The site sleeps when nobody is using it, so the first visit can take about a minute.
 
@@ -18,14 +18,14 @@ The site sleeps when nobody is using it, so the first visit can take about a min
 
 All customers and data are fictional.
 
-## Planned stack
+## Stack
 
 - Back end: Python with FastAPI
 - Front end: React with TypeScript
 - Database: PostgreSQL
-- AI: Claude API
 - Sign-in: Firebase Authentication
 - Hosting: Render, using Docker
+- Planned: Claude API, for the customer and the coach
 
 ## Setup, run, and test
 
@@ -37,6 +37,8 @@ You need [uv](https://docs.astral.sh/uv/getting-started/installation/), which al
    Copy-Item .env.example .env
    ```
 
+   In `.env`, change `FIRST_TRAINER_EMAIL` to the email you'll sign in with.
+
 2. Go to the back end, install its packages, and turn on the Git hooks:
 
    ```powershell
@@ -47,11 +49,11 @@ You need [uv](https://docs.astral.sh/uv/getting-started/installation/), which al
 
    The hooks check every commit and push, so a private file or a style problem is caught before it leaves your computer.
 
-3. Start the database and create its tables:
+3. Start the database, create its tables, and add the first trainer to the invite list:
 
    ```powershell
    docker compose up --detach --wait
-   uv run --env-file ../.env alembic upgrade head
+   uv run --env-file ../.env python -m app.migrate
    ```
 
 4. Start the back end:
@@ -68,7 +70,7 @@ You need [uv](https://docs.astral.sh/uv/getting-started/installation/), which al
    npm run dev
    ```
 
-6. Open http://localhost:5173. The page shows "ok" when it can reach the back end.
+6. Open http://localhost:5173 and sign in. You need a Firebase account first, as described in [Invite someone](#invite-someone).
 
 7. Run the back end checks from `backend`. The tests use their own database, so they never touch your data:
 
@@ -88,6 +90,20 @@ You need [uv](https://docs.astral.sh/uv/getting-started/installation/), which al
    npm test
    npm run build
    ```
+
+## Invite someone
+
+Nobody can create their own account. Each person needs two things, in either order:
+
+- **An account:** in the [Firebase console](https://console.firebase.google.com/project/fde-simulator/authentication/users), click **Add user** and enter their email and a long random password. They click **Reset password** on the sign-in page to choose their own.
+- **An invite:** on the trainer page, add their email and role. The first trainer doesn't need this step.
+
+To remove someone, remove them on the trainer page first, which blocks them right away. Then delete their account in the Firebase console.
+
+Two settings in the Firebase console keep this safe. They're under **Authentication**, **Settings**, **User actions**:
+
+- **Enable create (sign-up)** must be off, or anyone could make an account with someone else's email.
+- **Email enumeration protection** must be on, or someone could change their email to an invited person's.
 
 ## Run it the way the live site does
 
@@ -111,7 +127,7 @@ Tables only change through migrations, which are numbered files in `backend/migr
 2. Let Alembic write a draft, using the next number:
 
    ```powershell
-   uv run --env-file ../.env alembic revision --autogenerate --rev-id 0002 --message "Say what changes"
+   uv run --env-file ../.env alembic revision --autogenerate --rev-id 0003 --message "Say what changes"
    ```
 
 3. Read every line of the draft and fix it. Only add things, because an older version of the app must still work after a rollback.
