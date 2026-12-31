@@ -7,9 +7,11 @@ from alembic import command
 from alembic.config import Config
 from alembic.migration import MigrationContext
 from alembic.script import ScriptDirectory
+from sqlalchemy.orm import Session
 
 from app.config import load_settings
 from app.database import create_database_engine
+from app.invites import add_invite
 
 logger = logging.getLogger(__name__)
 
@@ -34,8 +36,11 @@ def update_database() -> None:
 
 def add_first_trainer() -> None:
     """Invite the person who invites everyone else."""
-    raise NotImplementedError
+    settings = load_settings()
+    with Session(create_database_engine(settings)) as session:
+        add_invite(session, settings.first_trainer_email.get_secret_value(), "trainer")
 
 
 if __name__ == "__main__":
     update_database()
+    add_first_trainer()
