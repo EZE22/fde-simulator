@@ -1,8 +1,11 @@
 """Connect to the database."""
 
+from collections.abc import Iterator
+
 import psycopg
+from fastapi import Request
 from sqlalchemy import Engine, ExceptionContext, create_engine, event
-from sqlalchemy.orm import DeclarativeBase
+from sqlalchemy.orm import DeclarativeBase, Session
 
 from app.config import Settings
 
@@ -22,6 +25,12 @@ def create_database_engine(settings: Settings) -> Engine:
     )
     event.listen(engine, "handle_error", hide_row)
     return engine
+
+
+def get_session(request: Request) -> Iterator[Session]:
+    """Give one request its own session, and close it afterwards."""
+    with Session(request.app.state.engine) as session:
+        yield session
 
 
 def hide_row(context: ExceptionContext) -> None:
