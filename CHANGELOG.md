@@ -22,6 +22,15 @@ Notable changes to FDE Simulator, newest first.
 - A PostgreSQL database with a projects table, changed only through migrations that run before the app starts
 - Tests that use a real database on your computer and on every pull request
 - A check for the customer's hidden facts before every push, which shows only where a problem is
+- Sign-in with Firebase, including password resets, with no way for people to create their own account
+- An invite list with student and trainer roles, which the back end checks on every request
+- A trainer page to see, add, and remove people
+
+### Changed
+- The page asks people to sign in, instead of showing if the back end is running
+- The live site no longer shows the API docs
+- Two new required settings: FIRST_TRAINER_EMAIL and FIREBASE_PROJECT_ID
 
 ### Fixed
 - The check-standards skill no longer opens the private scenario, and Claude Code's file tools are blocked from it
+- Database errors no longer show the row that was rejected
