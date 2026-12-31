@@ -18,13 +18,15 @@ export function SignInPage() {
 
   return (
     <form
+      className="stack"
       onSubmit={(event) => {
         event.preventDefault()
         void run(signIn(email, password))
       }}
     >
-      <p>
-        <label htmlFor="email">Email</label>{' '}
+      <h2>Sign in</h2>
+      <div className="field">
+        <label htmlFor="email">Email</label>
         <input
           id="email"
           type="email"
@@ -35,9 +37,9 @@ export function SignInPage() {
             setEmail(event.target.value)
           }}
         />
-      </p>
-      <p>
-        <label htmlFor="password">Password</label>{' '}
+      </div>
+      <div className="field">
+        <label htmlFor="password">Password</label>
         <input
           id="password"
           type="password"
@@ -48,12 +50,13 @@ export function SignInPage() {
             setPassword(event.target.value)
           }}
         />
-      </p>
+      </div>
       <button type="submit" disabled={isBusy}>
         Sign in
-      </button>{' '}
+      </button>
       <button
         type="button"
+        className="quiet"
         disabled={isBusy}
         onClick={() => {
           if (email) {
@@ -65,7 +68,12 @@ export function SignInPage() {
       >
         Reset password
       </button>
-      <p role="status">{message}</p>
+      <p role="status" className="message">
+        {message}
+      </p>
+      <p className="hint">
+        Accounts are by invitation. If you need one, ask your trainer.
+      </p>
     </form>
   )
 }

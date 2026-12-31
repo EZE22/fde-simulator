@@ -1,0 +1,209 @@
+/* Change the look of the whole app here. */
+:root {
+  --ink: #14263d;
+  --ink-soft: #51617a;
+  --line: #c3ccd8;
+  --surface: #ffffff;
+  --background: #f2f5f8;
+  --brand: #12385c;
+  --action: #1a62c5;
+  --action-dark: #134c9a;
+
+  color: var(--ink);
+  background: var(--background);
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  line-height: 1.5;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body,
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+:focus-visible {
+  outline: 3px solid var(--action);
+  outline-offset: 2px;
+}
+
+/* Two columns: what this is on the left, and what to do on the right. */
+.welcome {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 100vh;
+}
+
+.intro {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 3rem;
+  padding: 3rem clamp(1.5rem, 5vw, 5rem);
+  color: white;
+  background: var(--brand);
+}
+
+.intro h1 {
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.promise {
+  max-width: 14em;
+  font-size: clamp(1.75rem, 3.2vw, 2.75rem);
+  font-weight: 600;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+.intro .detail {
+  max-width: 32em;
+  color: #c9d8e8;
+}
+
+.panel {
+  display: grid;
+  align-content: center;
+  padding: 3rem 1.5rem;
+  background: var(--surface);
+}
+
+.panel > * {
+  width: 100%;
+  max-width: 22rem;
+  margin-inline: auto;
+}
+
+.stack {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.stack h2 {
+  font-size: 1.5rem;
+  line-height: 1.3;
+}
+
+.hint {
+  color: var(--ink-soft);
+}
+
+.field {
+  display: grid;
+  gap: 0.375rem;
+}
+
+label {
+  font-weight: 600;
+}
+
+input {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0 0.75rem;
+  border: 1px solid #78879b;
+  border-radius: 6px;
+  color: inherit;
+  background: var(--surface);
+  /* Phones zoom in on a field when its text is smaller than this. */
+  font: inherit;
+  font-size: 1rem;
+}
+
+button {
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  color: white;
+  background: var(--action);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button:hover {
+  background: var(--action-dark);
+}
+
+button.quiet {
+  border-color: var(--line);
+  color: var(--ink);
+  background: var(--surface);
+}
+
+button.quiet:hover {
+  background: var(--background);
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.message {
+  padding: 0.75rem 1rem;
+  border-radius: 6px;
+  background: #e6eef8;
+}
+
+/* Not hidden, because screen readers can miss a message that just appeared. */
+.message:empty {
+  padding: 0;
+}
+
+/* The bar at the top, once someone is signed in. */
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.5rem;
+  padding: 0.75rem clamp(1rem, 4vw, 2.5rem);
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.bar h1 {
+  margin-right: auto;
+  font-size: 1.125rem;
+}
+
+.bar p {
+  overflow-wrap: anywhere;
+}
+
+.content {
+  max-width: 60rem;
+  margin-inline: auto;
+  padding: 2.5rem clamp(1rem, 4vw, 2.5rem);
+}
+
+@media (max-width: 48rem) {
+  .welcome {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
+  }
+
+  .intro {
+    gap: 0.75rem;
+    padding: 1.5rem;
+  }
+
+  .promise {
+    font-size: 1.375rem;
+  }
+
+  .intro .detail {
+    display: none;
+  }
+
+  .panel {
+    align-content: start;
+    padding-block: 2rem;
+  }
+}

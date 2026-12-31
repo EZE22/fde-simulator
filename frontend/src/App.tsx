@@ -26,34 +26,65 @@ export function App() {
 
   useEffect(() => onAuthStateChanged(auth, (user) => void show(user)), [])
 
-  return (
-    <>
-      <h1>FDE Simulator</h1>
-      {view === 'loading' && <p role="status">Loading...</p>}
-      {view === 'signed-out' && <SignInPage />}
-      {view === 'not-invited' && (
-        <p role="status">You're not on the invite list. Ask your trainer.</p>
-      )}
-      {view === 'failed' && (
-        <>
-          <p role="status">
-            We can't reach the server. Please try again in a minute.
+  const signOutButton = (
+    <button type="button" className="quiet" onClick={() => void signOut(auth)}>
+      Sign out
+    </button>
+  )
+
+  if (typeof view === 'object') {
+    return (
+      <>
+        <header className="bar">
+          <h1>FDE Simulator</h1>
+          <p>
+            Signed in as {view.email} ({view.role})
           </p>
-          <button type="button" onClick={() => void show(auth.currentUser)}>
-            Try again
-          </button>{' '}
-        </>
-      )}
-      {typeof view === 'object' && (
-        <p>
-          Signed in as {view.email} ({view.role})
+          {signOutButton}
+        </header>
+        <main className="content stack">
+          <h2>You're in</h2>
+          <p className="hint">Your first customer brief will show up here.</p>
+        </main>
+      </>
+    )
+  }
+
+  return (
+    <div className="welcome">
+      <header className="intro">
+        <h1>FDE Simulator</h1>
+        <p className="promise">
+          Find out what the customer needs, not just what they ask for.
         </p>
-      )}
-      {view !== 'loading' && view !== 'signed-out' && (
-        <button type="button" onClick={() => void signOut(auth)}>
-          Sign out
-        </button>
-      )}
-    </>
+        <p className="detail">
+          Practice customer meetings with an AI customer, then get feedback on
+          what you found and what you missed.
+        </p>
+      </header>
+      <main className="panel">
+        {view === 'loading' && <p role="status">Loading...</p>}
+        {view === 'signed-out' && <SignInPage />}
+        {view === 'not-invited' && (
+          <div className="stack">
+            <p role="status">
+              You're not on the invite list. Ask your trainer.
+            </p>
+            {signOutButton}
+          </div>
+        )}
+        {view === 'failed' && (
+          <div className="stack">
+            <p role="status">
+              We can't reach the server. Please try again in a minute.
+            </p>
+            <button type="button" onClick={() => void show(auth.currentUser)}>
+              Try again
+            </button>
+            {signOutButton}
+          </div>
+        )}
+      </main>
+    </div>
   )
 }
