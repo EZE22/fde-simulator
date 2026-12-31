@@ -21,3 +21,7 @@ Notable changes to FDE Simulator, newest first.
 - Secret scanning before each commit, and of the whole Git history on every pull request
 - A PostgreSQL database with a projects table, changed only through migrations that run before the app starts
 - Tests that use a real database on your computer and on every pull request
+- A check for the customer's hidden facts before every push, which shows only where a problem is
+
+### Fixed
+- The check-standards skill no longer opens the private scenario, and Claude Code's file tools are blocked from it
