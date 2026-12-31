@@ -4,7 +4,8 @@ from datetime import datetime
 from typing import Literal
 from uuid import UUID, uuid4
 
-from sqlalchemy import CheckConstraint, DateTime, String, func
+from sqlalchemy import CheckConstraint, DateTime, String, func, select
+from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.orm import Mapped, Session, mapped_column
 
 from app.database import Base
@@ -33,9 +34,18 @@ class Invite(Base):
 
 def add_invite(session: Session, email: str, role: Role) -> bool:
     """Invite a person, and return False if they were already on the list."""
-    raise NotImplementedError
+    # One step, so two people adding the same email can't both succeed.
+    statement = (
+        insert(Invite)
+        .values(email=email.lower(), role=role)
+        .on_conflict_do_nothing(index_elements=[Invite.email])
+        .returning(Invite.id)
+    )
+    added = session.scalar(statement) is not None
+    session.commit()
+    return added
 
 
 def find_invite(session: Session, email: str) -> Invite | None:
     """Find a person by email, or return None if they aren't invited."""
-    raise NotImplementedError
+    return session.scalar(select(Invite).where(Invite.email == email.lower()))
