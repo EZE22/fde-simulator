@@ -101,7 +101,9 @@ test('signs in and shows who it is', async () => {
   expect(fetch).toHaveBeenCalledWith(
     '/api/me',
     expect.objectContaining({
-      headers: { Authorization: 'Bearer made-up-token' },
+      headers: expect.objectContaining({
+        Authorization: 'Bearer made-up-token',
+      }) as unknown,
     }),
   )
 })
@@ -234,4 +236,15 @@ test('ignores an answer that arrives after signing out', async () => {
 
   expect(screen.queryByText(/Signed in as/)).not.toBeInTheDocument()
   expect(screen.getByRole('button', { name: 'Sign in' })).toBeInTheDocument()
+})
+
+test.each([
+  ['student', false],
+  ['trainer', true],
+])('shows a %s the right page', async (role, seesList) => {
+  answerWith({ ...STUDENT, role })
+  changeUser(USER)
+
+  expect(await screen.findByText(/Signed in as/)).toBeInTheDocument()
+  expect(screen.queryAllByText('Invite list')).toHaveLength(seesList ? 1 : 0)
 })
