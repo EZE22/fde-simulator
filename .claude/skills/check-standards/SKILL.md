@@ -8,7 +8,7 @@ Check this branch against STANDARDS.md. Report what you find, and do not change 
 1. Read STANDARDS.md and the current step in PLAN.md.
 2. Run `git diff origin/main...HEAD` to see what changed.
 3. Run the same checks as every job in .github/workflows/ci.yml, each from its own folder, and keep the output.
-4. Read private_scenario.md, then make sure none of its facts appear in the diff or commit messages. If one does, name the file and line, but never repeat the fact.
+4. From backend/, run `uv run python -m guards.check_leaks` to look for hidden facts. Report only the places it prints. Never open private_scenario.md or private_phrases.txt. The script misses facts that were reworded, so ask the person to look for those, and list them as not checked.
 5. Give every line in STANDARDS.md one result:
    - Pass: name the file, line, or output that proves it.
    - Fail: say what is missing and where.
