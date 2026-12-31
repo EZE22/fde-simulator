@@ -15,3 +15,9 @@ keywords = ["postgres"]
 [[rules.allowlists]]
 regexTarget = "match"
 regexes = ['''@(?:localhost|127\.0\.0\.1|database)$''']
+
+# The page's Firebase web key. Every visitor's browser gets it, so it isn't secret.
+# Only this exact value is allowed. Any other key is still blocked.
+[[allowlists]]
+targetRules = ["gcp-api-key", "generic-api-key"]
+regexes = ['''^AIzaSyDRmSYq_0-_IGYe0bjsTc_5n4WvYc2py6E$''']
