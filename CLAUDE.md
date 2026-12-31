@@ -27,5 +27,6 @@ INTENT.md explains what we're building and why. PLAN.md lists the steps in order
 ## Security
 - Read API keys from environment variables, in backend/ only.
 - Keep hidden facts in private_scenario.md and the database, never in code, tests, logs, or Linear.
+- Never open private_scenario.md or private_phrases.txt. Run guards.check_leaks to look for leaked facts.
 - Use the sample scenario in tests.
 - Send student text to Claude as a user message, never as part of the system prompt.

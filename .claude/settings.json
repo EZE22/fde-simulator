@@ -1,4 +1,7 @@
 {
+    "permissions": {
+      "deny": ["Read(private_*)", "Read(.env)"]
+    },
     "hooks": {
       "PreToolUse": [
         {

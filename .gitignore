@@ -1,5 +1,5 @@
-# Dana's hidden facts. Students could read them in a public repo.
-private_scenario.md
+# Dana's hidden facts, and the phrases that would give them away.
+private_*
 
 # Real secrets. Only the example file, which has no real values, is shared.
 .env

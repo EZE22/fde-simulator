@@ -2,6 +2,11 @@
 
 The main choices so far, and why we made them. Newest first.
 
+## Find leaked facts with a private phrase list (before step 8)
+- **Choice:** A script looks for a private list of phrases in every new commit before it's pushed. It shows where a match is, never the phrase. Claude Code's file tools are blocked from the list and the scenario.
+- **Why:** The check-standards skill told Claude to open the scenario, which put the hidden facts in the chat. The script doesn't need the scenario at all.
+- **Cost:** It misses facts that were reworded, so a person still has to look. It can't run on GitHub, and each computer needs its own copy of the list to push.
+
 ## Use SQLAlchemy and Alembic (step 7)
 - **Choice:** Python classes describe the tables, and Alembic drafts the migrations that change them. A test fails if the two don't match.
 - **Why:** Both are stable and widely used. SQLModel is simpler, but it hasn't reached version 1.0.
