@@ -54,3 +54,22 @@ def test_missing_page_stops_production(
         TestClient(main.create_app()),
     ):
         pass
+
+
+@pytest.mark.usefixtures("page_dir")
+@pytest.mark.parametrize("path", ["/docs", "/redoc", "/openapi.json"])
+def test_live_site_hides_the_docs(monkeypatch: pytest.MonkeyPatch, path: str) -> None:
+    """They would show strangers every address to try."""
+    monkeypatch.setenv("ENVIRONMENT", "production")
+
+    with TestClient(main.create_app()) as client:
+        assert client.get(path).status_code == 404
+
+
+def test_docs_work_during_development(monkeypatch: pytest.MonkeyPatch) -> None:
+    """You need them to try endpoints by hand."""
+    monkeypatch.setenv("ENVIRONMENT", "development")
+
+    with TestClient(main.create_app()) as client:
+        assert client.get("/docs").status_code == 200
+        assert "/api/me" in client.get("/openapi.json").text
