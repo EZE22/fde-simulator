@@ -4,7 +4,7 @@ from datetime import datetime
 from typing import Literal
 from uuid import UUID, uuid4
 
-from sqlalchemy import CheckConstraint, DateTime, String, func, select
+from sqlalchemy import CheckConstraint, DateTime, String, delete, func, select
 from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.orm import Mapped, Session, mapped_column
 
@@ -49,3 +49,14 @@ def add_invite(session: Session, email: str, role: Role) -> bool:
 def find_invite(session: Session, email: str) -> Invite | None:
     """Find a person by email, or return None if they aren't invited."""
     return session.scalar(select(Invite).where(Invite.email == email.lower()))
+
+
+def list_invites(session: Session) -> list[Invite]:
+    """List everyone who is invited, in alphabetical order."""
+    return list(session.scalars(select(Invite).order_by(Invite.email)))
+
+
+def remove_invite(session: Session, invite_id: UUID) -> None:
+    """Remove a person. If they are already gone, nothing happens."""
+    session.execute(delete(Invite).where(Invite.id == invite_id))
+    session.commit()

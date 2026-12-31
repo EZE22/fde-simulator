@@ -11,6 +11,7 @@ from app.config import load_settings
 from app.database import create_database_engine
 from app.invites import Role
 from app.sign_in import SignedIn, create_key_client
+from app.trainer import router as trainer_router
 
 # The Docker build puts the finished page here.
 PAGE_DIR = Path(__file__).parent.parent / "page"
@@ -62,6 +63,7 @@ def create_app() -> FastAPI:
         title="FDE Simulator", lifespan=lifespan, openapi_url=None, docs_url=None
     )
     new_app.include_router(router)
+    new_app.include_router(trainer_router)
     return new_app
 
 
