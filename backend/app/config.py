@@ -5,6 +5,8 @@ from typing import Literal
 from pydantic import PostgresDsn, Secret, ValidationError
 from pydantic_settings import BaseSettings
 
+from app.emails import Email
+
 
 class SettingsError(Exception):
     """A setting is missing or not allowed."""
@@ -17,7 +19,7 @@ class Settings(BaseSettings):
     # Secret keeps the password hidden if the settings are ever printed.
     database_url: Secret[PostgresDsn]
     # Secret here too, because the logs must not show a real email.
-    first_trainer_email: Secret[str] = Secret("")
+    first_trainer_email: Secret[Email]
 
 
 def load_settings() -> Settings:
