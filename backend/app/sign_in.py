@@ -1,5 +1,6 @@
 """Check who is calling, and what they may do."""
 
+import logging
 from typing import Annotated
 
 import jwt
@@ -12,6 +13,8 @@ from app.config import Settings
 from app.database import get_session
 from app.emails import Email
 from app.invites import Invite, find_invite
+
+logger = logging.getLogger(__name__)
 
 # Google's public keys for Firebase tokens, in the format that PyJWT reads.
 KEYS_URL = "https://www.googleapis.com/service_accounts/v1/jwk/securetoken@system.gserviceaccount.com"
@@ -49,10 +52,13 @@ def read_email(
             options={"require": ["exp", "iat", "sub"]},
         )
         return Claims.model_validate(claims).email
-    except jwt.PyJWKClientConnectionError:
+    except jwt.PyJWKClientConnectionError as error:
+        logger.error("Can't get Google's keys: %s", type(error).__name__)
         # Our problem, not theirs, so don't tell them to sign in again.
         raise HTTPException(503, "Sign-in is not working. Try again soon.") from None
-    except (jwt.PyJWTError, ValidationError):
+    except (jwt.PyJWTError, ValidationError) as error:
+        # Only the kind of error, because its message can hold part of the token.
+        logger.warning("Refused a token: %s", type(error).__name__)
         raise HTTPException(
             401, "Sign in again.", headers={"WWW-Authenticate": "Bearer"}
         ) from None
