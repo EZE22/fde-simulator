@@ -65,3 +65,11 @@ repos:
         stages: [pre-push]
         always_run: true
         pass_filenames: false
+      # GitHub can't run this one, because the list of phrases is private.
+      - id: check-leaks
+        name: Check for hidden facts
+        language: python
+        entry: python backend/guards/check_leaks.py
+        stages: [pre-push]
+        always_run: true
+        pass_filenames: false
