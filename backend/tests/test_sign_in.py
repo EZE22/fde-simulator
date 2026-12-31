@@ -195,3 +195,21 @@ def test_logs_hide_tokens_and_emails(
 
     assert token not in caplog.text
     assert STRANGER not in caplog.text
+
+
+def test_log_says_why_nobody_can_sign_in(
+    client: TestClient,
+    monkeypatch: pytest.MonkeyPatch,
+    caplog: pytest.LogCaptureFixture,
+) -> None:
+    """With the wrong project ID, or no keys, every sign-in fails."""
+
+    def fail(_: jwt.PyJWKClient) -> None:
+        raise jwt.PyJWKClientConnectionError
+
+    client.get("/api/me", headers=sign_in(make_token(aud="other-project")))
+    monkeypatch.setattr(jwt.PyJWKClient, "fetch_data", fail)
+    client.get("/api/me", headers=sign_in(make_token(key_id="key-3")))
+
+    assert "InvalidAudienceError" in caplog.text
+    assert "PyJWKClientConnectionError" in caplog.text
