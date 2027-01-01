@@ -7,6 +7,7 @@ from pathlib import Path
 from fastapi import APIRouter, FastAPI
 from pydantic import BaseModel
 
+from app.brief import router as brief_router
 from app.config import load_settings
 from app.database import create_database_engine
 from app.invites import Role
@@ -63,6 +64,7 @@ def create_app() -> FastAPI:
         title="FDE Simulator", lifespan=lifespan, openapi_url=None, docs_url=None
     )
     new_app.include_router(router)
+    new_app.include_router(brief_router)
     new_app.include_router(trainer_router)
     return new_app
 
