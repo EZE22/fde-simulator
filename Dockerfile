@@ -20,8 +20,9 @@ COPY backend/app ./app
 COPY backend/migrations ./migrations
 COPY --from=page /page/dist ./page
 
-# If someone breaks into the app, they don't get administrator rights.
-RUN useradd --system app
+# If someone breaks into the app, they don't get administrator rights. Render only
+# lets group 1000 read secret files, such as the private scenario.
+RUN groupadd --gid 1000 render && useradd --system --groups render app
 USER app
 
 # The database must be ready for this version before the app starts. "exec" lets
