@@ -4,9 +4,14 @@ export type Role = 'student' | 'trainer'
 export type Person = { email: string; role: Role }
 
 /** Ask the back end who this is. Only the back end decides who gets in. */
-export async function readMe(): Promise<Person | 'not-invited' | 'failed'> {
+export async function readMe(): Promise<
+  Person | 'ended' | 'not-invited' | 'failed'
+> {
   try {
     const response = await callApi('/api/me')
+    if (response.status === 401) {
+      return 'ended'
+    }
     if (response.status === 403) {
       return 'not-invited'
     }

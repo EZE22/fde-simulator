@@ -6,7 +6,8 @@ import { readMe, type Person } from './readMe.ts'
 import { SignInPage } from './SignInPage.tsx'
 import { TrainerPage } from './TrainerPage.tsx'
 
-type View = 'loading' | 'signed-out' | 'not-invited' | 'failed' | Person
+type View =
+  'loading' | 'signed-out' | 'ended' | 'not-invited' | 'failed' | Person
 
 /** Show the right screen for whoever is using the page. */
 export function App() {
@@ -74,6 +75,14 @@ export function App() {
       <main className="panel">
         {view === 'loading' && <p role="status">Loading...</p>}
         {view === 'signed-out' && <SignInPage />}
+        {view === 'ended' && (
+          <div className="stack">
+            <p role="status">Your sign-in has ended. Please sign in again.</p>
+            <button type="button" onClick={() => void signOut(auth)}>
+              Sign in again
+            </button>
+          </div>
+        )}
         {view === 'not-invited' && (
           <div className="stack">
             <p role="status">
