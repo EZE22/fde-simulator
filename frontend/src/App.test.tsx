@@ -260,3 +260,16 @@ test.each([
   expect(await screen.findByText(/Signed in as/)).toBeInTheDocument()
   expect(screen.queryAllByText('Invite list')).toHaveLength(seesList ? 1 : 0)
 })
+
+test('asks a student to sign in again when the brief is refused', async () => {
+  vi.mocked(fetch).mockImplementation((path) =>
+    Promise.resolve(
+      path === '/api/me'
+        ? Response.json(STUDENT)
+        : Response.json({ detail: 'Sign in again.' }, { status: 401 }),
+    ),
+  )
+  changeUser(USER)
+
+  expect(await screen.findByText(/Your sign-in has ended/)).toBeInTheDocument()
+})
