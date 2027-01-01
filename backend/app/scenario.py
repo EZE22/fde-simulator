@@ -1,9 +1,10 @@
 """Keep the customer's brief, and the facts that students have to discover."""
 
 from sqlalchemy import CheckConstraint, String, Text
-from sqlalchemy.orm import Mapped, mapped_column
+from sqlalchemy.orm import Mapped, Session, mapped_column
 
 from app.database import Base
+from app.scenario_file import Scenario
 
 
 class Brief(Base):
@@ -32,3 +33,7 @@ class Fact(Base):
 
     key: Mapped[str] = mapped_column(String(20), primary_key=True)
     text: Mapped[str] = mapped_column(Text)
+
+
+def save_scenario(session: Session, scenario: Scenario) -> None:
+    """Make both tables match the file, or change nothing if that fails."""

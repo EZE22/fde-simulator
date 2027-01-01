@@ -41,6 +41,10 @@ def add_first_trainer() -> None:
         add_invite(session, settings.first_trainer_email.get_secret_value(), "trainer")
 
 
+def main() -> None:
+    """Get the database ready for this version of the app."""
+
+
 if __name__ == "__main__":
     update_database()
     add_first_trainer()
