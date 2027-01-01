@@ -25,6 +25,11 @@ services:
       DATABASE_URL: postgresql://postgres:postgres@database:5432/fde
       FIRST_TRAINER_EMAIL: trainer@example.com
       FIREBASE_PROJECT_ID: fde-simulator
+      SCENARIO_FILE: /etc/secrets/private_scenario.json
+    volumes:
+      # The made-up sample, at the path where Render puts the real file. It isn't
+      # in the image, so the live site can't show it by mistake.
+      - ./backend/sample_scenario.json:/etc/secrets/private_scenario.json:ro
     ports:
       - "127.0.0.1:10000:10000"
     depends_on:

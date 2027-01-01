@@ -1,5 +1,6 @@
 """Load settings from environment variables and check them."""
 
+from pathlib import Path
 from typing import Annotated, Literal
 
 from pydantic import PostgresDsn, Secret, StringConstraints, ValidationError
@@ -22,6 +23,8 @@ class Settings(BaseSettings):
     first_trainer_email: Secret[Email]
     # Tokens made for any other Firebase project are refused.
     firebase_project_id: Annotated[str, StringConstraints(min_length=1)]
+    # Only the path. The file is private, so nothing in it belongs in the settings.
+    scenario_file: Path
 
 
 def load_settings() -> Settings:
