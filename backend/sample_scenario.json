@@ -1,0 +1,23 @@
+{
+    "brief": {
+      "customer_name": "Sam Rivera",
+      "job_title": "Owner",
+      "company": "Sam's Bikes",
+      "about_business": "Sam's Bikes is a small repair shop. Three mechanics fix about 20 bikes a day.",
+      "request": "I want a phone app where people can book a repair."
+    },
+    "facts": [
+      {
+        "key": "fact-01",
+        "text": "The shop closes for all of January."
+      },
+      {
+        "key": "fact-02",
+        "text": "The mechanics share one old tablet."
+      },
+      {
+        "key": "fact-03",
+        "text": "Half of the customers don't own a smartphone."
+      }
+    ]
+  }
