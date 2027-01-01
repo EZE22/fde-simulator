@@ -1,6 +1,6 @@
 """Keep the customer's brief, and the facts that students have to discover."""
 
-from sqlalchemy import CheckConstraint, String, Text
+from sqlalchemy import CheckConstraint, String, Text, delete
 from sqlalchemy.orm import Mapped, Session, mapped_column
 
 from app.database import Base
@@ -37,3 +37,9 @@ class Fact(Base):
 
 def save_scenario(session: Session, scenario: Scenario) -> None:
     """Make both tables match the file, or change nothing if that fails."""
+    session.merge(Brief(id=1, **scenario.brief.model_dump()))
+    for fact in scenario.facts:
+        session.merge(Fact(key=fact.key, text=fact.text))
+    keys = [fact.key for fact in scenario.facts]
+    session.execute(delete(Fact).where(Fact.key.not_in(keys)))
+    session.commit()
