@@ -34,6 +34,20 @@ def test_empty_database_gets_its_tables(engine: Engine, alembic_config: Config) 
     assert inspect(engine).has_table("projects")
 
 
+@pytest.mark.parametrize("table", ["brief", "facts"])
+def test_migrations_add_no_scenario_text(
+    engine: Engine, alembic_config: Config, table: str
+) -> None:
+    """Migrations are public, so only the private file may hold the scenario."""
+    command.downgrade(alembic_config, "base")
+
+    update_database()
+
+    with engine.connect() as connection:
+        rows = connection.scalar(text(f"SELECT count(*) FROM {table}"))
+    assert rows == 0
+
+
 def test_older_app_starts_with_a_newer_database(
     engine: Engine, caplog: pytest.LogCaptureFixture
 ) -> None:
