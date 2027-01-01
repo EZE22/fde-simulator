@@ -249,3 +249,44 @@ td {
 tbody tr {
   border-top: 1px solid var(--line);
 }
+
+/* The customer's brief. Short lines are easier to read. */
+.brief {
+  display: grid;
+  gap: 2rem;
+  width: 100%;
+  max-width: 40rem;
+  margin-inline: auto;
+  overflow-wrap: anywhere;
+}
+
+.brief h2 {
+  font-size: 2rem;
+  line-height: 1.2;
+}
+
+.brief h3 {
+  margin: 0 0 0.375rem;
+  font-size: 1.125rem;
+}
+
+/* The loudest thing on the page, because it's where every meeting starts. */
+.request {
+  padding: clamp(1.25rem, 5vw, 2rem);
+  border: 1px solid var(--line);
+  border-left: 6px solid var(--action);
+  border-radius: 6px;
+  background: var(--surface);
+}
+
+.request h3 {
+  color: var(--ink-soft);
+  font-size: 1rem;
+}
+
+.request blockquote {
+  margin: 0;
+  font-size: clamp(1.25rem, 5vw, 1.625rem);
+  font-weight: 600;
+  line-height: 1.35;
+}

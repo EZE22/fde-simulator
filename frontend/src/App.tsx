@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react'
 import { auth } from './firebase.ts'
 import { readMe, type Person } from './readMe.ts'
 import { SignInPage } from './SignInPage.tsx'
+import { StudentPage } from './StudentPage.tsx'
 import { TrainerPage } from './TrainerPage.tsx'
 
 type View =
@@ -48,12 +49,7 @@ export function App() {
           {view.role === 'trainer' ? (
             <TrainerPage myEmail={view.email} />
           ) : (
-            <>
-              <h2>You're in</h2>
-              <p className="hint">
-                Your first customer brief will show up here.
-              </p>
-            </>
+            <StudentPage onRefused={setView} />
           )}
         </main>
       </>
