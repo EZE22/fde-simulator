@@ -12,6 +12,8 @@ from sqlalchemy.orm import Session
 from app.config import load_settings
 from app.database import create_database_engine
 from app.invites import add_invite
+from app.scenario import save_scenario
+from app.scenario_file import Scenario, read_scenario
 
 logger = logging.getLogger(__name__)
 
@@ -34,6 +36,13 @@ def update_database() -> None:
     command.upgrade(config, "head")
 
 
+def fill_scenario(scenario: Scenario) -> None:
+    """Put the customer's brief and facts in the database."""
+    with Session(create_database_engine(load_settings())) as session:
+        save_scenario(session, scenario)
+    logger.info("Saved the brief and %d facts.", len(scenario.facts))
+
+
 def add_first_trainer() -> None:
     """Invite the person who invites everyone else."""
     settings = load_settings()
@@ -41,6 +50,14 @@ def add_first_trainer() -> None:
         add_invite(session, settings.first_trainer_email.get_secret_value(), "trainer")
 
 
-if __name__ == "__main__":
+def main() -> None:
+    """Get the database ready for this version of the app."""
+    # Checked first, so a mistake in the file stops us before anything changes.
+    scenario = read_scenario(load_settings().scenario_file)
     update_database()
+    fill_scenario(scenario)
     add_first_trainer()
+
+
+if __name__ == "__main__":
+    main()

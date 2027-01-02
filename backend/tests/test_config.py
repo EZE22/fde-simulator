@@ -116,3 +116,14 @@ def test_app_does_not_start_without_a_firebase_project(
 
     with pytest.raises(SettingsError, match="FIREBASE_PROJECT_ID"), TestClient(app):
         pass
+
+
+def test_app_does_not_start_without_a_scenario_file(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Without it, there would be no customer to meet."""
+    monkeypatch.setenv("ENVIRONMENT", "test")
+    monkeypatch.delenv("SCENARIO_FILE", raising=False)
+
+    with pytest.raises(SettingsError, match="SCENARIO_FILE"), TestClient(app):
+        pass

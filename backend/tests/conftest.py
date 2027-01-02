@@ -13,6 +13,7 @@ from app.database import create_database_engine
 
 SERVER = "postgresql://postgres:postgres@127.0.0.1:5432"
 TRAINER = "trainer@example.com"
+SAMPLE = Path(__file__).parent.parent / "sample_scenario.json"
 
 
 @pytest.fixture(autouse=True)
@@ -21,6 +22,7 @@ def required_settings(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setenv("DATABASE_URL", f"{SERVER}/fde_test")
     monkeypatch.setenv("FIRST_TRAINER_EMAIL", TRAINER)
     monkeypatch.setenv("FIREBASE_PROJECT_ID", "fde-test")
+    monkeypatch.setenv("SCENARIO_FILE", str(SAMPLE))
 
 
 @pytest.fixture(scope="session")
@@ -42,6 +44,7 @@ def engine(alembic_config: Config) -> Iterator[Engine]:
         patch.setenv("DATABASE_URL", f"{SERVER}/fde_test")
         patch.setenv("FIRST_TRAINER_EMAIL", TRAINER)
         patch.setenv("FIREBASE_PROJECT_ID", "fde-test")
+        patch.setenv("SCENARIO_FILE", str(SAMPLE))
         command.upgrade(alembic_config, "head")
         test_engine = create_database_engine(load_settings())
     yield test_engine

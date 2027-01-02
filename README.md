@@ -4,7 +4,7 @@ A practice tool for people learning to be Forward Deployed Engineers (FDEs). Stu
 
 ## Status
 
-In development. The live site is https://fde-simulator.onrender.com. Invited people can sign in, and trainers can manage the invite list. The practice meeting isn't built yet.
+In development. The live site is https://fde-simulator.onrender.com. Invited people can sign in, students can read the customer's brief, and trainers can manage the invite list. The practice meeting isn't built yet.
 
 The site sleeps when nobody is using it, so the first visit can take about a minute.
 
@@ -49,7 +49,7 @@ You need [uv](https://docs.astral.sh/uv/getting-started/installation/), which al
 
    The hooks check every commit and push, so a private file or a style problem is caught before it leaves your computer.
 
-3. Start the database, create its tables, and add the first trainer to the invite list:
+3. Start the database, create its tables, load the made-up sample customer, and add the first trainer to the invite list:
 
    ```powershell
    docker compose up --detach --wait
@@ -105,9 +105,47 @@ Two settings in the Firebase console keep this safe. They're under **Authenticat
 - **Enable create (sign-up)** must be off, or anyone could make an account with someone else's email.
 - **Email enumeration protection** must be on, or someone could change their email to an invited person's.
 
+## The customer scenario
+
+The customer's brief and the hidden facts come from one private JSON file, which the app loads into the database each time it starts. `SCENARIO_FILE` holds its path. On your computer, that's the made-up [sample](backend/sample_scenario.json).
+
+To make the real one:
+
+1. In the project folder, create `private_scenario.json`. Git ignores it, and the hooks block it. Copy the layout of the sample:
+
+   ```json
+   {
+     "brief": {
+       "customer_name": "Sam Rivera",
+       "job_title": "Owner",
+       "company": "Sam's Bikes",
+       "about_business": "What the company does.",
+       "request": "What the customer asks for, without quote marks around it."
+     },
+     "facts": [
+       { "key": "fact-01", "text": "One hidden fact." },
+       { "key": "fact-02", "text": "Another hidden fact." }
+     ]
+   }
+   ```
+
+   Students see everything in `brief`, so keep hidden facts out of it. Keys must look like `fact-01`. Keep a fact's key when you reword it, and never give an old key to a new fact.
+
+2. From `backend`, check it. This prints `OK` or which field is wrong, but never the text:
+
+   ```powershell
+   uv run python -m app.scenario_file ../private_scenario.json
+   ```
+
+3. In the Render dashboard, open the service, go to **Environment**, and add a **Secret File** named `private_scenario.json` with the same contents. Do this before you deploy, because the app won't start without it.
+
+To change the customer later, edit the file, check it, update it on Render, and deploy again. The tables always match the file, so a fact you remove from the file is also deleted from the database.
+
+Keep a private backup of this file, because it isn't in the repo.
+
 ## Run it the way the live site does
 
-In the project folder, build the image and start it with the database, then open http://localhost:10000:
+In the project folder, build the image and start it with the database and the sample customer, then open http://localhost:10000:
 
 ```powershell
 docker compose --profile live up --build --detach --wait
@@ -127,7 +165,7 @@ Tables only change through migrations, which are numbered files in `backend/migr
 2. Let Alembic write a draft, using the next number:
 
    ```powershell
-   uv run --env-file ../.env alembic revision --autogenerate --rev-id 0003 --message "Say what changes"
+   uv run --env-file ../.env alembic revision --autogenerate --rev-id 0004 --message "Say what changes"
    ```
 
 3. Read every line of the draft and fix it. Only add things, because an older version of the app must still work after a rollback.
@@ -140,7 +178,7 @@ Tables only change through migrations, which are numbered files in `backend/migr
 
 ## Deploy and roll back
 
-Render reads its settings from [render.yaml](render.yaml). When a pull request is merged and CI passes on `main`, Render builds the image and deploys it. The new version updates the database before it starts. If that or the health check fails, the old version stays up.
+Render reads its settings from [render.yaml](render.yaml). When a pull request is merged and CI passes on `main`, Render builds the image and deploys it. The new version checks the scenario file and updates the database before it starts. If any of that or the health check fails, the old version stays up.
 
 To go back to an earlier version:
 

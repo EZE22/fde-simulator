@@ -6,7 +6,8 @@ from alembic import context
 
 # Alembic only sees a table after its class is imported.
 import app.invites
-import app.projects  # noqa: F401
+import app.projects
+import app.scenario  # noqa: F401
 from app.config import load_settings
 from app.database import Base, create_database_engine
 

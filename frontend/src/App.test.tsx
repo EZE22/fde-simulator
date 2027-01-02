@@ -189,6 +189,18 @@ test('tells an uninvited person, and lets them sign out', async () => {
   expect(screen.getByRole('button', { name: 'Sign in' })).toBeInTheDocument()
 })
 
+test('asks for a new sign-in when the old one has ended', async () => {
+  answerWith({ detail: 'Sign in again.' }, 401)
+  changeUser(USER)
+
+  expect(
+    await screen.findByText('Your sign-in has ended. Please sign in again.'),
+  ).toBeInTheDocument()
+  click('Sign in again')
+
+  expect(screen.getByLabelText('Password')).toBeInTheDocument()
+})
+
 test.each([
   ['an error', STUDENT, 503],
   ['an unknown role', { ...STUDENT, role: 'admin' }, 200],
@@ -247,4 +259,17 @@ test.each([
 
   expect(await screen.findByText(/Signed in as/)).toBeInTheDocument()
   expect(screen.queryAllByText('Invite list')).toHaveLength(seesList ? 1 : 0)
+})
+
+test('asks a student to sign in again when the brief is refused', async () => {
+  vi.mocked(fetch).mockImplementation((path) =>
+    Promise.resolve(
+      path === '/api/me'
+        ? Response.json(STUDENT)
+        : Response.json({ detail: 'Sign in again.' }, { status: 401 }),
+    ),
+  )
+  changeUser(USER)
+
+  expect(await screen.findByText(/Your sign-in has ended/)).toBeInTheDocument()
 })
