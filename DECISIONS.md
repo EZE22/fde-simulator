@@ -2,6 +2,41 @@
 
 The main choices so far, and why we made them. Newest first.
 
+## Load the scenario from a private file at every start (step 9)
+- **Choice:** The brief and facts live in one private JSON file. On Render it's a Secret File, and the app copies it into the database each time it starts.
+- **Why:** The repo is public, so migrations can't hold the text. Changing the customer takes a new file and a deploy, not a code change.
+- **Cost:** The app won't start without the file. It has to be added to Render by hand, and someone has to keep a backup.
+
+## Check the scenario file before touching the database (step 9)
+- **Choice:** The app reads and checks the whole file first, then runs the migrations, then saves the brief and facts together.
+- **Why:** A mistake in the file stops the new version before anything changes, and students never see half a scenario.
+- **Cost:** A small typo blocks the whole deploy, so the file should be checked with our command first.
+
+## Delete a fact when it's removed from the file (step 9)
+- **Choice:** The tables always match the file. Each fact keeps its key when its text changes.
+- **Why:** There's only one place to look for what the app knows, and later steps can point to a fact by its key.
+- **Cost:** Deleting a fact can't be undone without the old file. Step 13 must decide what happens to meetings that already earned it.
+
+## Never show the scenario's text in an error (step 9)
+- **Choice:** Errors name the field and the problem in our own words, such as "facts, item 3, text is empty".
+- **Why:** More people can read logs than the database, and the usual error messages quote the bad value.
+- **Cost:** You have to open the file to see what's wrong with it.
+
+## Keep the brief and the facts in separate tables (step 9)
+- **Choice:** The brief endpoint reads only the brief table and lists the exact fields it sends. A test watches the database queries to prove it.
+- **Why:** Facts that are never read can't leak. Hiding them on the page wouldn't help, because anyone can read the server's full answer in the browser.
+- **Cost:** A new field has to be added in the table, the file, the endpoint, and the page.
+
+## Put the app in Render's file group (step 9)
+- **Choice:** The app's user joins group 1000 in the Dockerfile.
+- **Why:** The app doesn't run as an administrator, and Render only lets that group read secret files.
+- **Cost:** It depends on how Render sets up its files. If that changes, the app stops at startup and says it can't open the file.
+
+## Keep the sample customer out of the image (step 9)
+- **Choice:** compose.yaml lends the sample to the container, at the same path where Render puts the real file.
+- **Why:** If the real file is missing on the live site, the app stops instead of quietly showing a made-up customer.
+- **Cost:** Running the image without compose.yaml means providing a scenario file yourself.
+
 ## Let our database decide who gets in (step 8)
 - **Choice:** Firebase checks the password and proves who someone is. Our invite list decides if they're allowed in and what their role is, and we look it up on every request.
 - **Why:** Removing someone works on their next request, even though their Firebase token lasts up to an hour. We never see or store a password.
