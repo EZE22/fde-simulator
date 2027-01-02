@@ -255,14 +255,9 @@ tbody tr {
   display: grid;
   gap: 2rem;
   width: 100%;
-  max-width: 40rem;
+  max-width: 44rem;
   margin-inline: auto;
   overflow-wrap: anywhere;
-}
-
-.brief h2 {
-  font-size: 2rem;
-  line-height: 1.2;
 }
 
 .brief h3 {
@@ -270,13 +265,62 @@ tbody tr {
   font-size: 1.125rem;
 }
 
-/* The loudest thing on the page, because it's where every meeting starts. */
+/* The shadow carries the blue to both edges of the screen. */
+.customer {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  margin-top: -2.5rem;
+  padding: 2.5rem 0 5.5rem;
+  color: white;
+  background: var(--brand);
+  box-shadow: 0 0 0 100vmax var(--brand);
+  clip-path: inset(0 -100vmax);
+}
+
+.customer h2 {
+  font-size: clamp(1.75rem, 6vw, 2.5rem);
+  line-height: 1.2;
+}
+
+.customer p {
+  color: #c9d8e8;
+  font-size: 1.125rem;
+}
+
+.avatar {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 4.5rem;
+  height: 4.5rem;
+  border-radius: 50%;
+  color: var(--brand);
+  background: #ffd08a;
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+/* A speech bubble, because this is the customer talking. It overlaps the blue. */
 .request {
-  padding: clamp(1.25rem, 5vw, 2rem);
-  border: 1px solid var(--line);
-  border-left: 6px solid var(--action);
-  border-radius: 6px;
+  position: relative;
+  margin-top: -5.5rem;
+  padding: clamp(1.5rem, 5vw, 2.25rem);
+  border-radius: 16px;
   background: var(--surface);
+  box-shadow: 0 8px 28px rgb(18 56 92 / 16%);
+}
+
+/* The bubble's tip, which points up at the customer. */
+.request::before {
+  position: absolute;
+  top: -0.625rem;
+  left: 1.625rem;
+  width: 1.25rem;
+  height: 1.25rem;
+  background: var(--surface);
+  content: '';
+  transform: rotate(45deg);
 }
 
 .request h3 {
@@ -286,7 +330,14 @@ tbody tr {
 
 .request blockquote {
   margin: 0;
-  font-size: clamp(1.25rem, 5vw, 1.625rem);
+  font-size: clamp(1.375rem, 5vw, 1.875rem);
   font-weight: 600;
   line-height: 1.35;
+  text-wrap: balance;
+}
+
+.job {
+  padding: 1.25rem 1.5rem;
+  border-radius: 12px;
+  background: #dfeafa;
 }

@@ -58,11 +58,17 @@ export function StudentPage({ onRefused }: Props) {
 
   return (
     <article className="brief">
-      <header>
-        <h2>{brief.customer_name}</h2>
-        <p className="hint">
-          {brief.job_title}, {brief.company}
-        </p>
+      <header className="customer">
+        {/* Only a picture, and the name is right beside it. */}
+        <span className="avatar" aria-hidden="true">
+          {brief.customer_name.charAt(0)}
+        </span>
+        <div>
+          <h2>{brief.customer_name}</h2>
+          <p>
+            {brief.job_title}, {brief.company}
+          </p>
+        </div>
       </header>
       <section className="request">
         <h3>What they're asking for</h3>
@@ -72,7 +78,7 @@ export function StudentPage({ onRefused }: Props) {
         <h3>About the business</h3>
         <p>{brief.about_business}</p>
       </section>
-      <section>
+      <section className="job">
         <h3>Your job</h3>
         <p>Find out what the customer needs, not just what they ask for.</p>
       </section>
